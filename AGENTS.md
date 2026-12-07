@@ -3,7 +3,7 @@
 ## Project context
 
 - Working title: **Pioneers Of The Storm** (**POTS**).
-- Engine target: **Unreal Engine 5.7**.
+- Engine target: **Unreal Engine 5.8**.
 - The repository root is the main Unreal project folder (`POTS_Polygon`).
 - The project is currently an early prototype.
 - The project owner is an indie level designer and game designer.
@@ -15,6 +15,15 @@
 - Give practical game-design and Unreal Engine guidance.
 - Prepare clear documents for the rest of the team when requested.
 - Favor solutions the project owner can understand, inspect, and maintain.
+
+## Working workflow and priorities
+
+- The canonical implementation contract for components is [POTS_Docs/00_Priority_Component_Development_Policy.md](POTS_Docs/00_Priority_Component_Development_Policy.md). If it conflicts with another project document, implementation stops until Dima resolves the conflict.
+- The current production route is [POTS_Docs/01_First_Experience_Constructor_Plan.md](POTS_Docs/01_First_Experience_Constructor_Plan.md). It is a maintained plan, not a restriction: Dima may work out of order or implement a system independently.
+- When Dima introduces or changes a system outside the plan, Codex asks for its purpose, public contract, data source, ownership and known dependencies only when that information is necessary for the requested work. Codex must not assume an undocumented system is absent or replace it without asking.
+- When asked to implement a system, Codex delivers a coherent integration-ready system or a substantial complete slice of it, with Blueprint-facing setup steps and known limits. Do not ask Dima to perform preliminary micro-tests of individual nodes, RPCs, or standard Unreal replication behavior. Team testing starts after Codex explicitly marks the delivered system ready for integration.
+- Before every tracked-file edit, inspect `git status --short`. If it is not clean, ask Dima to commit or explicitly authorize skipping the commit, then wait before editing. After Codex changes tracked files, request a commit before starting unrelated new edits.
+- Prefer a plan that lets Dima work independently of Sasha and Anya. Team inputs are recorded as dependencies with a temporary placeholder/fallback so they do not block core-system work unless the missing decision changes the system contract.
 
 ## Unreal and implementation constraints
 
